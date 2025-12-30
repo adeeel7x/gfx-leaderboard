@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-1.12.4.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="script.js"></script>
+    <title>GFX LEADERBOARD</title>
+</head>
+<body>
+    <div class="gfxlb-header">
+        <h1>LEADER<strong>BOARD</strong></h1>
+        <p>BM RZ PVP STATS</p>
+
+        <div class="page-buttons">
+            <button data-type="previous" class="page-button"><img src="assets/lb-left-arrow.png" alt=""></button>
+            <div class="page-text"><p>PAGE 1</p></div>
+            <button data-type="next" class="page-button"><img src="assets/lb-right-arrow.png" alt=""></button>
+        </div>
+    </div>
+    <div class="gfxlb-main-contain">
+        <div class="main-player-infos">
+            <div class="player-pp-infos">
+                <div style="width: .5vh; height: .5vh; position: absolute; top: 0; left: 0; background: #A6A6A6; box-shadow: 0px 0px 15.507040977478027px 0px #A6A6A6;" class="container-effect"></div>
+                <div style="width: .5vh; height: .5vh; position: absolute; bottom: 0; left: 0; background: #A6A6A6; box-shadow: 0px 0px 15.507040977478027px 0px #A6A6A6;"class="container-effect"></div>
+                <div style="width: .5vh; height: .5vh; position: absolute; bottom: 0; right: 0; background: #A6A6A6; box-shadow: 0px 0px 15.507040977478027px 0px #A6A6A6;"class="container-effect"></div>
+                <div style="width: .5vh; height: .5vh; position: absolute; top: 0; right: 0; background: #A6A6A6; box-shadow: 0px 0px 15.507040977478027px 0px #A6A6A6;"class="container-effect"></div>
+
+                <img class="player-pp-img" src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                
+                <div class="player-infos">
+                    <h1>NITROS</h1>
+                    <div class="kd-status">
+                        <div class="kd-info-box kill">
+                            <p>#1000</p>
+                        </div>
+                        <div class="kd-info-box dead">
+                            <p>#1000</p>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+
+            <div class="player-scores">
+                <div style="float: left;" class="score-box">
+                <h1>KILLS</h1>
+                <div class="score-info">
+                    <p  id="killscore">1000</p>
+                </div>
+                </div>
+                <div style="float: right;" class="score-box">
+                <h1>DEATHS</h1>
+                <div class="score-info">
+                    <p  id="deathscore">1000</p>
+                </div>
+                </div>
+            </div>
+
+            <div class="gun-infos">
+                <div class="gun-boxs">
+                    <h1>MOST KILLS WITH</h1>
+                    <div class="gun-imginfo-contain" id="killedw">
+                        <img src="assets/guns/weapon_carbinerifle_mk2.webp" alt="">
+                        <div class="gun-name"><p>CARBINE RIFLE</p></div>
+                    </div>
+                </div>
+                <div class="gun-boxs">
+                    <h1>MOST KILLED BY</h1>
+                    <div class="gun-imginfo-contain" id="killedby">
+                        <img  src="assets/guns/weapon_carbinerifle_mk2.webp" alt="">
+                        <div class="gun-name"><p>CARBINE RIFLE</p></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kd-infos">
+                <h1>KD RANK</h1>
+                <div class="kd-info-box">
+                    <div class="kd-progress">
+                        <div class="kill"></div>
+                        <div class="dead"></div>
+                    </div>
+
+                    <div class="kd-rates-text">
+                        <div class="kill">
+                            <div class="kill-box">   </div>
+                                <h1>KILL: 400</h1>
+                         
+                        </div>
+                        <div class="dead">
+                            <div class="dead-box"></div>
+                                <h1>DEAD: 400</h1>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="main-lb-infos">
+            <div class="lb-infos-header">
+                <div class="header-titles" style="height: 100%; width: 15%;">
+                <p>RANKING</p>
+                </div>
+                <div class="header-titles" style="height: 100%; width: 25%;">
+                <p>PLAYER</p>
+                </div>
+                <div class="header-titles" style="height: 100%; width: 25%;" data-type="kills">
+                <p class="activeType">KILL COUNT</p>
+                </div>
+                <div  class="header-titles" style="height: 100%; width: 25%;" data-type="deaths">
+                <p style="padding: .4vh 2vh .4vh 2vh; border-radius: 1.929px; background: rgba(68, 68, 68, 0.29);">DEATH COUNT</p>
+                </div>
+                <div class="header-titles" style="height: 100%; width: 15%;">
+                <p>KD</p>
+                </div>
+            </div>
+            <div class="lb-content-contain">
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="content-lb-box">
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-rate-info">
+                            <img src="assets/lb-rate-icon.png" alt="">
+                            <p>1</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-player-info">
+                            <img src="https://cdn.discordapp.com/attachments/804881334438854657/1090391728890052759/gfx.gif" alt="">
+                            <p>NITROS</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos kill">
+                            <img src="assets/lb-kill-icon.png" alt="">
+                            <p style="color: #FFD978;">1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 25%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                    <div class="lb-box-inner" style="height: 100%; width: 15%;">
+                        <div class="inner-score-infos dead">
+                            <img src="assets/lb-dead-icon.png" alt="">
+                            <p>1000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <img class="lbbg-effects" src="assets/lb-bgeffects.png" alt="">
+</body>
+</html>
